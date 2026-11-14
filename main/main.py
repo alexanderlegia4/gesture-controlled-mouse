@@ -17,14 +17,14 @@ def on_result(result, output_image: mp.Image, timestamp_ms: int):
     annotated_frame = draw_landmarks_on_image(output_image.numpy_view(), result)
     annotated_frame = cv2.cvtColor(annotated_frame, cv2.COLOR_RGB2BGR)
 
-    # Move mouse based on hand angle
+    # Move mouse based on hand angleq
     angle, magnitude = determine_hand_vector(result)
     t1 = threading.Thread(target=move_mouse_at_angle, kwargs={"angle": angle, "magnitude": magnitude*50})
     t1.start()
 
     # Check pinch for left click
     distance = check_pinch_distance(result, 4, 8)
-    print(distance)
+    check_collinear(result, (4, 3), (8, 7))
     if distance < 0.03:
         t2 = threading.Thread(target=click_mouse)
         t2.start()
@@ -47,7 +47,7 @@ with HandLandmarker.create_from_options(options) as landmarker:
     cam = cv2.VideoCapture(0)
     start_time = time.time()
 
-    window_name = "Gesture Recognition"
+    window_name = "Gesture-Controlled Mouse"
     cv2.namedWindow(window_name, cv2.WINDOW_AUTOSIZE)
     cv2.resizeWindow(window_name, 800, 800)
     cv2.setWindowProperty(window_name, cv2.WND_PROP_TOPMOST, 1)

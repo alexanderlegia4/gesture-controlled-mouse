@@ -102,6 +102,29 @@ def check_pinch_distance(result, landmarkid1, landmarkid2) -> float:
 
     return distance
 
+def check_collinear(result, v1_points: tuple[int, int], v2_points:tuple[int, int]) -> bool:
+    # If no hands are detected
+    if len(result.hand_landmarks) == 0:
+        return False
+
+    # Only proceed if it is the RIGHT hand is shown
+    hand_index = 0
+    for i in range(len(result.handedness)):
+        if result.handedness[i][0].index == 1:
+            hand_index = i
+
+    v1_point1 = np.array([result.hand_landmarks[hand_index][v1_points[0]].x, result.hand_landmarks[hand_index][v1_points[0]].y])
+    v1_point2 = np.array([result.hand_landmarks[hand_index][v1_points[1]].x, result.hand_landmarks[hand_index][v1_points[1]].y])
+    v1 = v1_point1 - v1_point2
+
+    v2_point1 = np.array([result.hand_landmarks[hand_index][v2_points[0]].x, result.hand_landmarks[hand_index][v2_points[0]].y])
+    v2_point2 = np.array([result.hand_landmarks[hand_index][v2_points[1]].x, result.hand_landmarks[hand_index][v2_points[1]].y])
+    v2 = v2_point1 - v2_point2
+
+    print(abs(np.dot(v1, v2) - abs(np.linalg.norm(v1)*np.linalg.norm(v2))) < 0.00015)
+    
+    return False
+
 last_click_time = 0
 def click_mouse(button="left"):
     global last_click_time
