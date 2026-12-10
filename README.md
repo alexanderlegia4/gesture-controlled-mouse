@@ -1,30 +1,10 @@
-# Setup
-**Python**
-- OpenCV
-- MediaPipe Hand Landmarker
-- NumPy
-- Pygame
-- maybe matplotlib
+# How to use
+Clone the GitHub repository using:
+```
+git clone https://github.com/alexanderlegia4/gesture-controlled-mouse.git
+```
 
-`pip install opencv-python mediapipe numpy pygame`
-
-## CV
-- Webcam -> OpenCV
-- MediaPipe -> hand landmarks
-- Custom gesture recognition:
-    - fist -> punch       (0)
-    - open hand -> block  (1)
-    - pinch -> grab       (2)
-    - others??
-- Ensure gesture cooldowns
-
-## Game
-- Basic Pygame fighting game (implement game loop)
-- Connect gestures to actions
-- Add health, damage, win/lose -> game incentives
-- Add simple animations/sound (polish)
-
-## Innovations
-- Gesture-based movement
-- Hand velocity = attack strength
-- two player/two hands
+Then, install the required libraries:
+```
+pip install -r requirements.txt
+```

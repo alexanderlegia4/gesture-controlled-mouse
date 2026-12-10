@@ -17,23 +17,26 @@ def on_result(result, output_image: mp.Image, timestamp_ms: int):
     annotated_frame = draw_landmarks_on_image(output_image.numpy_view(), result)
     annotated_frame = cv2.cvtColor(annotated_frame, cv2.COLOR_RGB2BGR)
 
-    # Move mouse based on hand angleq
+    # Move mouse based on hand angle
     angle, magnitude = determine_hand_vector(result)
     t1 = threading.Thread(target=move_mouse_at_angle, kwargs={"angle": angle, "magnitude": magnitude*50})
     t1.start()
 
     # Check pinch for left click
     distance = check_pinch_distance(result, 4, 8)
-    check_collinear(result, (4, 3), (8, 7))
-    if distance < 0.03:
-        t2 = threading.Thread(target=click_mouse)
-        t2.start()
+
+    threshold = 0 if angle > 0 and angle < (np.pi) else 0.03
+    if distance < threshold:
+        pinch_start_ms = time.time()*1000
+        print(time.time(), "LEFT CLICK")
+        # t2 = threading.Thread(target=click_mouse)
+        # t2.start()
 
     # Check pinch for right click
-    distance = check_pinch_distance(result, 4, 12)
-    if distance < 0.03:
-        t3 = threading.Thread(target=click_mouse, kwargs={"button": "right"})
-        t3.start()
+    # distance = check_pinch_distance(result, 4, 12)
+    # if distance < 0.03:
+        # t3 = threading.Thread(target=click_mouse, kwargs={"button": "right"})
+        # t3.start()
 
 # Configure hand landmarker
 options = HandLandmarkerOptions(
